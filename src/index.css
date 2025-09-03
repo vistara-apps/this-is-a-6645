@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg: hsl(210, 30%, 98%);
+    --accent: hsl(330, 70%, 60%);
+    --primary: hsl(210, 80%, 50%);
+    --surface: hsl(0, 0%, 100%);
+    --text: hsl(210, 20%, 20%);
+    --border: hsl(210, 20%, 90%);
+  }
+
+  .dark {
+    --bg: hsl(210, 30%, 8%);
+    --accent: hsl(330, 70%, 60%);
+    --primary: hsl(210, 80%, 50%);
+    --surface: hsl(210, 20%, 12%);
+    --text: hsl(210, 10%, 90%);
+    --border: hsl(210, 20%, 18%);
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+}
+
+@layer components {
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
