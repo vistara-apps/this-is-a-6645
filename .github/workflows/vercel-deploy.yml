@@ -19,12 +19,13 @@ jobs:
       with:
         node-version: '22'
         cache: 'npm'
+        cache-dependency-path: 'animeflow-remix/package-lock.json'
 
     - name: Install dependencies
-      run: npm ci
+      run: cd animeflow-remix && npm ci
 
     - name: Build application
-      run: npm run build
+      run: cd animeflow-remix && npm run build
       env:
         NODE_OPTIONS: --max-old-space-size=4096
 
@@ -36,6 +37,7 @@ jobs:
         vercel-args: '--prod'
         vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
         vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+        working-directory: ./animeflow-remix
 
     - name: Deploy to Vercel (Preview)
       if: github.ref != 'refs/heads/main' && github.ref != 'refs/heads/master'
@@ -45,6 +47,7 @@ jobs:
         vercel-args: '--no-wait'
         vercel-org-id: ${{ secrets.VERCEL_ORG_ID }}
         vercel-project-id: ${{ secrets.VERCEL_PROJECT_ID }}
+        working-directory: ./animeflow-remix
 
     - name: Comment PR with deployment URL
       if: github.event_name == 'pull_request'
