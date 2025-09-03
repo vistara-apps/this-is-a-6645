@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: 210 30% 98%;
+    --color-accent: 330 70% 60%;
+    --color-primary: 210 80% 50%;
+    --color-surface: 0 0% 100%;
+    --color-dark-bg: 210 30% 8%;
+    --color-dark-surface: 210 20% 12%;
+    --color-dark-border: 210 20% 18%;
+    --color-dark-text: 210 10% 90%;
+    --color-dark-muted: 210 10% 60%;
+  }
+}
+
+@layer components {
+  .line-clamp-1 {
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
